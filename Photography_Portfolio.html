@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LENS | Photography Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        neutral: {
+                            850: '#1f1f1f',
+                            950: '#0a0a0a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for a sleek look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #262626;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #404040;
+        }
+
+        /* Subtle fade-in animation for gallery items */
+        .fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-neutral-950 text-neutral-200 font-sans antialiased selection:bg-white selection:text-black">
+
+    <!-- Navigation -->
+    <header class="fixed top-0 w-full z-40 bg-neutral-950/80 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <!-- Brand / Your Name -->
+            <a href="#top" class="font-serif text-2xl tracking-wider text-white hover:opacity-80 transition">
+                YOUR<span class="font-light italic text-neutral-400">NAME</span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm tracking-widest uppercase text-neutral-400">
+                <a href="#gallery" class="hover:text-white transition">Gallery</a>
+                <a href="#about" class="hover:text-white transition">About</a>
+                <a href="#contact" class="hover:text-white transition">Contact</a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden p-2 text-neutral-400 hover:text-white focus:outline-none" aria-label="Toggle Menu">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-neutral-950 border-b border-white/10 px-6 py-6 space-y-4">
+            <a href="#gallery" class="block text-sm tracking-widest uppercase text-neutral-300 hover:text-white mobile-link">Gallery</a>
+            <a href="#about" class="block text-sm tracking-widest uppercase text-neutral-300 hover:text-white mobile-link">About</a>
+            <a href="#contact" class="block text-sm tracking-widest uppercase text-neutral-300 hover:text-white mobile-link">Contact</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="top" class="pt-40 pb-20 px-6 max-w-7xl mx-auto flex flex-col items-start justify-center min-h-[60vh]">
+        <p class="text-xs sm:text-sm uppercase tracking-[0.25em] text-neutral-500 mb-4">Photography Portfolio</p>
+        <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl text-white font-normal leading-tight max-w-4xl">
+            Capturing quiet moments, raw light, and fleeting stories.
+        </h1>
+        <p class="mt-6 text-neutral-400 max-w-xl text-base sm:text-lg font-light leading-relaxed">
+            Welcome to my digital archive. A curated collection of landscape, street, and portrait photography.
+        </p>
+        <div class="mt-10 flex flex-wrap gap-4">
+            <a href="#gallery" class="px-7 py-3.5 bg-white text-black text-sm font-medium rounded-full hover:bg-neutral-200 transition">
+                View Gallery
+            </a>
+            <a href="#contact" class="px-7 py-3.5 border border-white/20 text-white text-sm font-medium rounded-full hover:bg-white/10 transition">
+                Get in Touch
+            </a>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20 px-6 max-w-7xl mx-auto">
+        <!-- Header & Category Filters -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+            <div>
+                <h2 class="font-serif text-3xl sm:text-4xl text-white">Selected Works</h2>
+                <p class="text-neutral-500 text-sm mt-2">Click any photograph to view in full screen.</p>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="flex flex-wrap gap-2" id="filter-container">
+                <button data-filter="all" class="filter-btn px-4 py-2 text-xs uppercase tracking-wider rounded-full bg-white text-black transition">All</button>
+                <button data-filter="landscape" class="filter-btn px-4 py-2 text-xs uppercase tracking-wider rounded-full border border-white/15 text-neutral-400 hover:text-white hover:border-white/40 transition">Landscape</button>
+                <button data-filter="street" class="filter-btn px-4 py-2 text-xs uppercase tracking-wider rounded-full border border-white/15 text-neutral-400 hover:text-white hover:border-white/40 transition">Street</button>
+                <button data-filter="portrait" class="filter-btn px-4 py-2 text-xs uppercase tracking-wider rounded-full border border-white/15 text-neutral-400 hover:text-white hover:border-white/40 transition">Portrait</button>
+                <button data-filter="architecture" class="filter-btn px-4 py-2 text-xs uppercase tracking-wider rounded-full border border-white/15 text-neutral-400 hover:text-white hover:border-white/40 transition">Architecture</button>
+            </div>
+        </div>
+
+        <!-- Masonry-style Responsive Grid -->
+        <div id="photo-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Photos are dynamically injected here from the JavaScript array below -->
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 px-6 border-t border-white/5 bg-neutral-900/30">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+            <!-- Placeholder Portrait -->
+            <div class="md:col-span-5">
+                <div class="aspect-[4/5] w-full rounded-2xl overflow-hidden bg-neutral-900 border border-white/10">
+                    <img 
+                        src="https://placehold.co/800x1000/171717/737373?text=Your+Portrait+Here" 
+                        alt="Photographer Portrait"
+                        class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-700"
+                    >
+                </div>
+            </div>
+
+            <!-- Bio Text -->
+            <div class="md:col-span-7 space-y-6">
+                <p class="text-xs uppercase tracking-[0.25em] text-neutral-500">About the Artist</p>
+                <h2 class="font-serif text-3xl sm:text-4xl text-white">Hello, I'm [Your Name].</h2>
+                <p class="text-neutral-400 font-light leading-relaxed text-base sm:text-lg">
+                    This is a placeholder bio for your photography portfolio. You can talk about what inspired you to pick up a camera, your favorite places to shoot, or the style of photography you love most.
+                </p>
+                <p class="text-neutral-400 font-light leading-relaxed text-base sm:text-lg">
+                    Currently shooting on digital and 35mm film. All photographs displayed here are hosted directly through this repository.
+                </p>
+
+                <!-- Gear List Placeholder -->
+                <div class="pt-6 border-t border-white/10 grid grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="text-xs uppercase tracking-widest text-neutral-500 mb-2">Primary Camera</h3>
+                        <p class="text-sm text-neutral-200">Sony A7 IV / Film SLR</p>
+                    </div>
+                    <div>
+                        <h3 class="text-xs uppercase tracking-widest text-neutral-500 mb-2">Favorite Lenses</h3>
+                        <p class="text-sm text-neutral-200">35mm f/1.4 &bull; 85mm f/1.8</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Footer -->
+    <footer id="contact" class="py-20 px-6 border-t border-white/5">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-10">
+            <div>
+                <h2 class="font-serif text-3xl text-white mb-2">Let's create together.</h2>
+                <p class="text-neutral-400 font-light">Available for prints, collaborations, and bookings.</p>
+                <button id="copy-email-btn" class="mt-4 inline-flex items-center gap-2 text-sm text-white border-b border-white/30 pb-1 hover:border-white transition">
+                    <i data-lucide="mail" class="w-4 h-4"></i>
+                    <span id="email-text">hello@yourname.com</span>
+                </button>
+                <span id="copy-toast" class="ml-3 text-xs text-emerald-400 opacity-0 transition-opacity duration-300">Copied!</span>
+            </div>
+
+            <!-- Social Links -->
+            <div class="flex items-center gap-4">
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="p-3 rounded-full bg-neutral-900 border border-white/10 text-neutral-400 hover:text-white hover:border-white/30 transition" aria-label="Instagram">
+                    <i data-lucide="instagram" class="w-5 h-5"></i>
+                </a>
+                <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="p-3 rounded-full bg-neutral-900 border border-white/10 text-neutral-400 hover:text-white hover:border-white/30 transition" aria-label="Twitter">
+                    <i data-lucide="twitter" class="w-5 h-5"></i>
+                </a>
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="p-3 rounded-full bg-neutral-900 border border-white/10 text-neutral-400 hover:text-white hover:border-white/30 transition" aria-label="GitHub">
+                    <i data-lucide="github" class="w-5 h-5"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto mt-16 pt-8 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center text-xs text-neutral-600 gap-4">
+            <p>&copy; <span id="year"></span> Your Name Photography. All rights reserved.</p>
+            <p>Built for GitHub Pages</p>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal (Full Screen Image Viewer) -->
+    <div id="lightbox" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-8 opacity-0 transition-opacity duration-300">
+        <!-- Close Button -->
+        <button id="lightbox-close" class="absolute top-6 right-6 p-3 rounded-full bg-white/10 text-white hover:bg-white/20 transition z-50" aria-label="Close Lightbox">
+            <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+
+        <!-- Prev Button -->
+        <button id="lightbox-prev" class="absolute left-4 sm:left-8 p-3 rounded-full bg-white/10 text-white hover:bg-white/20 transition z-50" aria-label="Previous Image">
+            <i data-lucide="chevron-left" class="w-6 h-6"></i>
+        </button>
+
+        <!-- Next Button -->
+        <button id="lightbox-next" class="absolute right-4 sm:right-8 p-3 rounded-full bg-white/10 text-white hover:bg-white/20 transition z-50" aria-label="Next Image">
+            <i data-lucide="chevron-right" class="w-6 h-6"></i>
+        </button>
+
+        <!-- Image & Caption Container -->
+        <div class="max-w-5xl w-full max-h-[90vh] flex flex-col items-center justify-center">
+            <img id="lightbox-img" src="" alt="" class="max-w-full max-h-[75vh] object-contain rounded-lg shadow-2xl">
+            <div class="mt-4 text-center">
+                <h3 id="lightbox-title" class="font-serif text-xl text-white"></h3>
+                <p id="lightbox-meta" class="text-xs uppercase tracking-widest text-neutral-400 mt-1"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /*
+         * ====================================================================
+         *  HOW TO ADD YOUR OWN PHOTOS:
+         *  1. Upload your images to a folder named `images/` in your GitHub repo.
+         *  2. Replace the placeholder `src` URLs below with `"images/your-photo.jpg"`.
+         *  3. Update the `title`, `category`, and `meta` (camera/location info).
+         * ====================================================================
+         */
+        const photos = [
+            {
+                id: 1,
+                src: "https://placehold.co/900x1200/18181b/a1a1aa?text=Landscape+01",
+                title: "Misty Morning Ridge",
+                category: "landscape",
+                meta: "35mm · f/8 · 1/250s · ISO 100",
+                aspect: "aspect-[3/4]"
+            },
+            {
+                id: 2,
+                src: "https://placehold.co/1200x900/27272a/a1a1aa?text=Street+01",
+                title: "Neon Rain Reflections",
+                category: "street",
+                meta: "50mm · f/1.8 · 1/125s · ISO 800",
+                aspect: "aspect-[4/3]"
+            },
+            {
+                id: 3,
+                src: "https://placehold.co/900x1200/171717/737373?text=Portrait+01",
+                title: "Studio Shadows",
+                category: "portrait",
+                meta: "85mm · f/2.0 · 1/500s · ISO 200",
+                aspect: "aspect-[3/4]"
+            },
+            {
+                id: 4,
+                src: "https://placehold.co/1200x900/1f2937/9ca3af?text=Architecture+01",
+                title: "Concrete Geometry",
+                category: "architecture",
+                meta: "24mm · f/11 · 1/60s · ISO 100",
+                aspect: "aspect-[4/3]"
+            },
+            {
+                id: 5,
+                src: "https://placehold.co/900x1200/141414/888888?text=Landscape+02",
+                title: "Dusk Over the Valley",
+                category: "landscape",
+                meta: "70mm · f/5.6 · 1/400s · ISO 400",
+                aspect: "aspect-[3/4]"
+            },
+            {
+                id: 6,
+                src: "https://placehold.co/1200x900/262626/a3a3a3?text=Street+02",
+                title: "Crosswalk Commute",
+                category: "street",
+                meta: "35mm · f/4.0 · 1/1000s · ISO 200",
+                aspect: "aspect-[4/3]"
+            },
+            {
+                id: 7,
+                src: "https://placehold.co/900x1200/1c1917/a8a29e?text=Portrait+02",
+                title: "Golden Hour Light",
+                category: "portrait",
+                meta: "85mm · f/1.4 · 1/1600s · ISO 100",
+                aspect: "aspect-[3/4]"
+            },
+            {
+                id: 8,
+                src: "https://placehold.co/1200x900/18181b/71717a?text=Architecture+02",
+                title: "Minimalist Stairwell",
+                category: "architecture",
+                meta: "16mm · f/8 · 1/30s · ISO 400",
+                aspect: "aspect-[4/3]"
+            },
+            {
+                id: 9,
+                src: "https://placehold.co/900x1200/0f172a/94a3b8?text=Landscape+03",
+                title: "Midnight Coastline",
+                category: "landscape",
+                meta: "24mm · f/2.8 · 15s · ISO 1600",
+                aspect: "aspect-[3/4]"
+            }
+        ];
+
+        // State
+        let currentFilter = 'all';
+        let filteredPhotos = [...photos];
+        let currentLightboxIndex = 0;
+
+        // DOM Elements
+        const photoGrid = document.getElementById('photo-grid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxTitle = document.getElementById('lightbox-title');
+        const lightboxMeta = document.getElementById('lightbox-meta');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Render Gallery
+        function renderGallery() {
+            photoGrid.innerHTML = '';
+            filteredPhotos = currentFilter === 'all' 
+                ? photos 
+                : photos.filter(photo => photo.category === currentFilter);
+
+            filteredPhotos.forEach((photo, index) => {
+                const card = document.createElement('div');
+                card.className = `group relative overflow-hidden rounded-xl bg-neutral-900 border border-white/5 cursor-pointer fade-in ${photo.aspect}`;
+                card.style.animationDelay = `${index * 0.05}s`;
+
+                card.innerHTML = `
+                    <img 
+                        src="${photo.src}" 
+                        alt="${photo.title}" 
+                        loading="lazy"
+                        class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-neutral-300 mb-1">${photo.category}</span>
+                        <h3 class="font-serif text-xl text-white">${photo.title}</h3>
+                        <p class="text-xs text-neutral-400 mt-1">${photo.meta}</p>
+                    </div>
+                `;
+
+                card.addEventListener('click', () => openLightbox(index));
+                photoGrid.appendChild(card);
+            });
+        }
+
+        // Filter Button Logic
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Reset all buttons
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-white', 'text-black');
+                    b.classList.add('border', 'border-white/15', 'text-neutral-400');
+                });
+                // Highlight active button
+                btn.classList.add('bg-white', 'text-black');
+                btn.classList.remove('border', 'border-white/15', 'text-neutral-400');
+
+                currentFilter = btn.dataset.filter;
+                renderGallery();
+            });
+        });
+
+        // Lightbox Logic
+        function openLightbox(index) {
+            currentLightboxIndex = index;
+            updateLightboxContent();
+            lightbox.classList.remove('hidden');
+            // Trigger reflow for smooth opacity fade
+            void lightbox.offsetWidth;
+            lightbox.classList.remove('opacity-0');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.add('opacity-0');
+            setTimeout(() => {
+                lightbox.classList.add('hidden');
+                document.body.style.overflow = '';
+            }, 300);
+        }
+
+        function updateLightboxContent() {
+            const photo = filteredPhotos[currentLightboxIndex];
+            if (!photo) return;
+            lightboxImg.src = photo.src;
+            lightboxImg.alt = photo.title;
+            lightboxTitle.textContent = photo.title;
+            lightboxMeta.textContent = `${photo.category} · ${photo.meta}`;
+        }
+
+        function nextImage() {
+            currentLightboxIndex = (currentLightboxIndex + 1) % filteredPhotos.length;
+            updateLightboxContent();
+        }
+
+        function prevImage() {
+            currentLightboxIndex = (currentLightboxIndex - 1 + filteredPhotos.length) % filteredPhotos.length;
+            updateLightboxContent();
+        }
+
+        // Lightbox Event Listeners
+        document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+        document.getElementById('lightbox-next').addEventListener('click', nextImage);
+        document.getElementById('lightbox-prev').addEventListener('click', prevImage);
+
+        // Close lightbox on background click
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+
+        // Keyboard navigation for lightbox
+        document.addEventListener('keydown', (e) => {
+            if (lightbox.classList.contains('hidden')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowRight') nextImage();
+            if (e.key === 'ArrowLeft') prevImage();
+        });
+
+        // Mobile Menu Toggle
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Copy Email to Clipboard (Safe iframe method)
+        document.getElementById('copy-email-btn').addEventListener('click', () => {
+            const email = document.getElementById('email-text').textContent;
+            const tempInput = document.createElement('input');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const toast = document.getElementById('copy-toast');
+            toast.classList.remove('opacity-0');
+            setTimeout(() => toast.classList.add('opacity-0'), 2000);
+        });
+
+        // Initial render
+        renderGallery();
+    </script>
+</body>
+</html>
